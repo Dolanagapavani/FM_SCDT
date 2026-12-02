@@ -184,5 +184,5 @@ Python, Flask, pandas, NumPy, scikit-learn (MLPRegressor, GradientBoostingRegres
 
 ## Author
 
-**Pavani**, B.E. (AI & ML), Osmania University College of Engineering
+**DolaNagapavani Kamarthapu**, B.E. (AI & ML), Osmania University College of Engineering
 GitHub: [@Dolanagapavani](https://github.com/Dolanagapavani)
