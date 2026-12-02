@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FM-SCDT -- Foundation Model-Based Smart City Digital Twin
 
 ## Setup
@@ -69,3 +70,6 @@ auto-refresh instead, wrap the same `checkLive()` call in a
 - A comparison only appears once real time has actually passed (you generated
   a forecast, then waited for its target hour to arrive). Nothing to compare
   immediately after a fresh install is the system working correctly, not a bug.
+=======
+# FM_SCDT
+>>>>>>> 69fa4fd8eadf50b0d4692b11b80575cd17af25a8
