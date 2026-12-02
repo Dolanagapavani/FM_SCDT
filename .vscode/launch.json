@@ -1,0 +1,70 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1 - Fetch Air Quality (OpenAQ/CAMS)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/data/fetch_openaq.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "2 - Fetch UCI Air Quality",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/data/fetch_uci.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "3 - Fetch Weather (ERA5)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/data/fetch_weather.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "4 - Build City Grid",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/data/build_city_grid.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "5 - Train Foundation Encoder",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/models/foundation_encoder.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "6 - Train Forecasters",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/models/forecaster.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "7 - Run Dashboard (app.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true
+    },
+    {
+      "name": "Fetch LIVE snapshot (test only)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/data/fetch_live.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

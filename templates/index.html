@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FM-SCDT | Climate Resilience Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">FM</span>
+    <div>
+      <h1>FM-SCDT</h1>
+      <p>Foundation Model-Based Smart City Digital Twin &middot; Environmental Sustainability</p>
+    </div>
+  </div>
+  <div class="status"><span class="dot"></span> Twin synced &middot; <span id="syncTime">--</span></div>
+</header>
+<main class="grid">
+  <section class="panel twin-panel">
+    <div class="panel-head"><h2>Digital Twin &middot; City Grid</h2><span class="hint">Risk score per zone &mdash; hover for details</span></div>
+    <div id="cityGrid" class="city-grid"></div>
+    <div class="legend">
+      <span><i class="sw safe"></i>Low risk</span>
+      <span><i class="sw warn"></i>Moderate</span>
+      <span><i class="sw danger"></i>High risk</span>
+    </div>
+  </section>
+  <section class="panel alerts-panel">
+    <div class="panel-head"><h2>Threshold Alerts</h2><span class="hint" id="alertCount">0 active</span></div>
+    <ul id="alertList" class="alert-list"></ul>
+  </section>
+  <section class="panel forecast-panel">
+    <div class="panel-head"><h2>Spatio-Temporal Forecast</h2><span class="hint">Foundation encoder &rarr; GBT multi-horizon predictions</span></div>
+    <div class="forecast-grid" id="forecastGrid"></div>
+  </section>
+  <section class="panel trend-panel">
+    <div class="panel-head"><h2>72-Hour City Trend</h2></div>
+    <canvas id="trendChart" height="110"></canvas>
+  </section>
+  <section class="panel policy-panel">
+    <div class="panel-head"><h2>Policy Simulation</h2><span class="hint">Model intervention effects</span></div>
+    <label>Traffic / emissions cut
+      <input type="range" id="pm25Cut" min="0" max="60" value="0">
+      <span id="pm25CutVal">0%</span>
+    </label>
+    <label>Energy demand reduction
+      <input type="range" id="energyCut" min="0" max="60" value="0">
+      <span id="energyCutVal">0%</span>
+    </label>
+    <button id="runPolicy">Re-run Forecast</button>
+    <p class="policy-note" id="policyNote">Adjust sliders to simulate a policy scenario and see projected effect on 24h forecasts.</p>
+  </section>
+  <section class="panel live-panel">
+    <div class="panel-head">
+      <h2>Live Model Validation</h2>
+      <span class="hint">Open-Meteo live `current=` reading vs. a past forecast for this moment</span>
+    </div>
+    <div class="live-grid">
+      <div>
+        <div id="liveStats" class="live-readout"></div>
+        <button id="checkLive" style="margin-top:12px">Check Live Data Now</button>
+      </div>
+      <div>
+        <table class="live-table">
+          <thead><tr><th>Horizon</th><th>Target</th><th>Predicted</th><th>Actual (live)</th><th>Abs Error</th></tr></thead>
+          <tbody id="liveMatchBody"><tr><td colspan="5" class="empty">Click "Check Live Data Now" to fetch a live reading and compare it against earlier forecasts.</td></tr></tbody>
+        </table>
+        <p class="live-meta" id="liveMeta"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
